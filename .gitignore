@@ -1,0 +1,39 @@
+# Configuraciones sensibles - NO COMMITEAR
+.env
+.env.local
+.env.production
+.env.development
+
+# Tokens y credenciales
+*token*
+*secret*
+*password*
+
+# Archivos de configuración local
+config.local.php
+local_settings.php
+
+# Logs de desarrollo
+debug.log
+error.log
+*.log
+
+# IDE y editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Archivos temporales
+tmp/
+temp/
+cache/
+
+# Backup files
+*.bak
+*.backup

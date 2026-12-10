@@ -1,0 +1,490 @@
+{{!
+🏠 MAIN PANEL - REPOSITORY MANAGEMENT
+Main panel for teachers - GitHub repository creation and management
+}}
+
+<!-- PAGE HEADER -->
+<div class="container-fluid mb-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-header bg-primary text-white rounded p-3 mb-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h1 class="h3 mb-0">
+                            <i class="{{header_icon}}"></i>
+                            {{header_title}}
+                        </h1>
+                        {{#header_subtitle}}
+                        <p class="mb-0 mt-1 opacity-75">{{header_subtitle}}</p>
+                        {{/header_subtitle}}
+                    </div>
+                    <div class="text-right">
+                        <small class="d-block opacity-75">{{course_name}}</small>
+                        {{#user_fullname}}
+                        <small class="d-block opacity-75">
+                            <i class="fas fa-user"></i> {{user_fullname}}
+                        </small>
+                        {{/user_fullname}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    <!-- ALERT MESSAGES -->
+    {{#success_message}}
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="fas fa-check-circle"></i>
+        <strong>{{#str}}success, mod_pluginpatroller{{/str}}</strong> {{success_message}}
+        <button type="button" class="close" data-dismiss="alert" aria-label="{{#str}}close, mod_pluginpatroller{{/str}}">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    {{/success_message}}
+
+    {{#error_message}}
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-triangle"></i>
+        <strong>{{#str}}error, mod_pluginpatroller{{/str}}</strong> {{error_message}}
+        <button type="button" class="close" data-dismiss="alert" aria-label="{{#str}}close, mod_pluginpatroller{{/str}}">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    {{/error_message}}
+
+    <!-- 📊 COURSE INFORMATION -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle"></i>
+                        {{#str}}courseinfo, mod_pluginpatroller{{/str}}
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-striped mb-0">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th scope="col">{{#str}}subject, mod_pluginpatroller{{/str}}</th>
+                                    <th scope="col">{{#str}}year, mod_pluginpatroller{{/str}}</th>
+                                    <th scope="col">{{#str}}semester, mod_pluginpatroller{{/str}}</th>
+                                    <th scope="col">{{#str}}totalpending, mod_pluginpatroller{{/str}}</th>
+                                    <th scope="col">{{#str}}maxstudentsperrepo, mod_pluginpatroller{{/str}}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{#course_info}}
+                                <tr>
+                                    <td><strong>{{shortname}}</strong></td>
+                                    <td>{{year}}</td>
+                                    <td>{{semester}}</td>
+                                    <td>
+                                        <span class="badge badge-{{#total_pending}}warning{{/total_pending}}{{^total_pending}}success{{/total_pending}}">
+                                            {{total_pending}}
+                                        </span>
+                                    </td>
+                                    <td>{{max_students_per_repo}}</td>
+                                </tr>
+                                {{/course_info}}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- 👥 PENDING STUDENTS MATRIX TABLE -->
+    {{#has_pending_groups}}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-users"></i>
+                        {{#str}}pendingstudentsbyseatcourse, mod_pluginpatroller{{/str}}
+                    </h5>
+                </div>
+                <div class="card-body">
+<<<<<<< Updated upstream
+                    <form method="post" action="" id="repoForm">
+                        <input type="hidden" name="sesskey" value="{{sesskey}}">
+                        <input type="hidden" name="id" value="{{cm_id}}">
+                        
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover table-compact">
+                                <thead class="thead-dark">
+                    <tr>
+                        <th scope="col" class="sede-column">{{#str}}seatcourse, mod_pluginpatroller{{/str}}</th>
+                                        {{#course_letters}}
+                                        <th scope="col" class="text-center curso-column">{{.}}</th>
+                                        {{/course_letters}}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {{#sedes}}
+                                    <tr>
+                                        <th scope="row" class="bg-light sede-name">{{sede_name}}</th>
+                                        {{#courses}}
+                                        <td class="curso-cell">
+                                            {{#has_pending}}
+                                            <div class="pending-content">
+                                                <div class="pending-text">
+                                                    <small class="text-info">
+                                                        <i class="fas fa-exclamation-triangle"></i>
+                                                        <strong>{{pending_count}}</strong> {{#str}}pending, mod_pluginpatroller{{/str}}
+                                                    </small>
+                                                </div>
+                                                <div class="controls-inline">
+                                                    <input type="checkbox" class="form-check-input mr-2" 
+                                                           name="selected_groups[]" 
+                                                           value="{{group_key}}" 
+                                                           id="check-{{group_key}}"
+                                                           onclick="toggleSelect(this)">
+                                                    <select class="form-control form-control-sm inline-select" 
+                                                            name="repos_to_add[{{group_key}}]" 
+                                                            id="select-{{group_key}}" 
+                                                            disabled>
+                                                        {{#repo_options}}
+                                                        <option value="{{value}}">{{text}}</option>
+                                                        {{/repo_options}}
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            {{/has_pending}}
+                                            {{^has_pending}}
+                                            <div class="no-pending-content">
+                                                <small class="text-success mr-2">
+                                                    <i class="fas fa-check-circle"></i>
+                                                    {{#str}}nopending, mod_pluginpatroller{{/str}}
+                                                </small>
+                                                <input type="checkbox" class="form-check-input mr-2" disabled>
+                                                <select class="form-control form-control-sm inline-select" disabled>
+                                                    <option>0 {{#str}}repos, mod_pluginpatroller{{/str}}</option>
+                                                </select>
+                                            </div>
+                                            {{/has_pending}}
+                                        </td>
+                                        {{/courses}}
+                                    </tr>
+                                    {{/sedes}}
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="text-right mt-3">
+                            <button type="submit" name="create_repos_submit" value="1" class="btn btn-success">
+                                <i class="fas fa-plus-circle"></i>
+                                {{#str}}createrepositories, mod_pluginpatroller{{/str}}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{/has_pending_groups}}
+
+    <!-- TABLA DE REPOSITORIOS CREADOS -->
+    {{#has_created_repos}}
+    
+    <!--FILTERS SECTION -->
+    {{#filters_config}}
+    <div class="row mb-3">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-filter"></i> Filtros de Búsqueda
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        {{#filters}}
+                        <div class="col-md-3 mb-2">
+                            <label for="{{id}}" class="form-label">{{label}}</label>
+                            {{#is_text}}
+                                <input type="text" 
+                                       id="{{id}}" 
+                                       class="form-control form-control-sm" 
+                                       placeholder="{{placeholder}}" 
+                                       onkeyup="filterTable('{{table_id}}')"
+                                       oninput="filterTable('{{table_id}}')">
+                            {{/is_text}}
+                            {{#is_select}}
+                                <select id="{{id}}" class="form-control form-control-sm" onchange="filterTable('{{table_id}}')">
+                                    {{#options}}
+                                        <option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>
+                                    {{/options}}
+                                </select>
+                            {{/is_select}}
+                        </div>
+                        {{/filters}}
+                        <div class="col-md-3 mb-2 d-flex align-items-end">
+                            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="clearAllFilters('{{table_id}}')">
+                                <i class="fas fa-times"></i> Limpiar Filtros
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <small id="filterCounter" class="text-muted"></small>
+                        </div>
+                    </div>
+=======
+                    <table class="table table-bordered table-hover table-compact" id="pending-matrix-table">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th class="sede-column">{{#str}}seatcourse, mod_pluginpatroller{{/str}}</th>
+                                {{#course_letters}}
+                                <th class="text-center curso-column">{{.}}</th>
+                                {{/course_letters}}
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {{#sedes}}
+                            <tr>
+                                <th class="bg-light sede-name">{{sede_name}}</th>
+                                {{#courses}}
+                                <td>
+                                    {{#has_pending}}
+                                    <div class="pending-content">
+                                        <small class="text-info">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                            <strong>{{pending_count}}</strong> {{#str}}pending, mod_pluginpatroller{{/str}}
+                                        </small>
+
+                                        <div class="controls-inline">
+                                            <input type="checkbox" name="selected_groups[]"
+                                                   value="{{group_key}}" onclick="toggleSelect(this)">
+
+                                            <select id="select-{{group_key}}" name="repos_to_add[{{group_key}}]" class="form-control form-control-sm inline-select" disabled>
+                                                {{#repo_options}}
+                                                <option value="{{value}}">{{text}}</option>
+                                                {{/repo_options}}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    {{/has_pending}}
+                                </td>
+                                {{/courses}}
+                            </tr>
+                            {{/sedes}}
+                        </tbody>
+                    </table>
+>>>>>>> Stashed changes
+                </div>
+            </div>
+        </div>
+    </div>
+<<<<<<< Updated upstream
+    {{/filters_config}}
+=======
+    {{/has_pending_groups}}
+    {{#has_created_repos}}
+>>>>>>> Stashed changes
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-code-branch"></i>
+                        {{#str}}createdrepos, mod_pluginpatroller{{/str}}
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover mb-0" id="{{table_id}}">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th scope="col">{{#str}}sede, mod_pluginpatroller{{/str}}</th>
+                                    <th scope="col">{{#str}}course, mod_pluginpatroller{{/str}}</th>
+                                    <th scope="col">{{#str}}groupnumber, mod_pluginpatroller{{/str}}</th>
+                                    <th scope="col">{{#str}}repository, mod_pluginpatroller{{/str}}</th>
+                                    <th scope="col" title="{{#str}}members_title, mod_pluginpatroller{{/str}}">
+                                        <i class="fas fa-users"></i> {{#str}}members, mod_pluginpatroller{{/str}}
+                                    </th>
+                                    <th scope="col" title="{{#str}}active_title, mod_pluginpatroller{{/str}}">
+                                        <i class="fas fa-check-circle"></i> {{#str}}active, mod_pluginpatroller{{/str}}
+                                    </th>
+                                    <th scope="col" title="{{#str}}pending_title, mod_pluginpatroller{{/str}}">
+                                        <i class="fas fa-clock"></i> {{#str}}pending, mod_pluginpatroller{{/str}}
+                                    </th>
+                                    <th scope="col" title="{{#str}}unprocessed_title, mod_pluginpatroller{{/str}}">
+                                        <i class="fas fa-pause-circle"></i> {{#str}}status_unprocessed, mod_pluginpatroller{{/str}}
+                                    </th>
+                                    <th scope="col">{{#str}}actions, mod_pluginpatroller{{/str}}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{#created_repos}}
+                                <tr data-sede="{{data_sede}}" data-curso="{{data_curso}}">
+                                    <td>{{sede}}</td>
+                                    <td>{{curso}}</td>
+                                    <td>{{nro}}</td>
+                                    <td>
+                                        {{#repository_url}}
+                                            <a href="{{repository_url}}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">
+                                                <i class="fab fa-github"></i>
+                                                <span class="ml-1">{{nombre_repo}}</span>
+                                            </a>
+                                        {{/repository_url}}
+                                        {{^repository_url}}
+                                            <strong>{{nombre_repo}}</strong>
+                                        {{/repository_url}}
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-secondary">{{total_members}}</span>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-success">{{accepted}}</span>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-warning">{{pending}}</span>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-info">{{unprocessed}}</span>
+                                    </td>
+                                    <td>
+                                        <form method="post" action="" style="display: inline;" onsubmit="return confirm('{{#str}}confirmdeleterepository, mod_pluginpatroller{{/str}}');">
+                                            <input type="hidden" name="sesskey" value="{{sesskey}}">
+                                            <input type="hidden" name="id" value="{{cm_id}}">
+                                            <input type="hidden" name="delete_repo_id" value="{{repo_id}}">
+                                            <button type="submit" class="btn btn-sm btn-danger" title="{{#str}}deleterepository, mod_pluginpatroller{{/str}}">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                {{/created_repos}}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{/has_created_repos}}
+
+    {{^has_created_repos}}
+    <div class="row">
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                <i class="fas fa-info-circle fa-2x mb-3"></i>
+                <h5>{{#str}}noreposfound, mod_pluginpatroller{{/str}}</h5>
+                <p class="mb-0">{{#str}}noreposfounddesc, mod_pluginpatroller{{/str}}</p>
+            </div>
+        </div>
+    </div>
+    {{/has_created_repos}}
+</div>
+
+<!-- JavaScript para habilitar/deshabilitar selectors -->
+<script>
+function toggleSelect(checkbox) {
+    var groupKey = checkbox.value;
+    var selectElement = document.getElementById("select-" + groupKey);
+    if (selectElement) {
+        selectElement.disabled = !checkbox.checked;
+    }
+}
+</script>
+
+<style>
+/* Estilos para la tabla matricial compacta */
+.table-compact {
+    font-size: 0.9em;
+}
+
+/* Headers gris claro */
+.thead-dark th {
+    background-color: #e9ecef !important;
+    border-color: #dee2e6 !important;
+    color: #495057 !important;
+}
+
+.sede-column {
+    width: 80px;
+    min-width: 80px;
+    max-width: 80px;
+    white-space: nowrap;
+    font-size: 0.85em;
+}
+
+.curso-column {
+    width: 200px;
+    min-width: 180px;
+}
+
+.sede-name {
+    font-size: 0.85em;
+    padding: 8px 6px;
+}
+
+.curso-cell {
+    padding: 6px 8px;
+    vertical-align: middle;
+}
+
+.pending-content, .no-pending-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.pending-text {
+    margin-bottom: 2px;
+}
+
+.controls-inline {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+}
+
+.inline-select {
+    flex: 1;
+    min-width: 80px;
+    max-width: 140px;
+    font-size: 0.8em;
+}
+
+.no-pending-content {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+.no-pending-content .inline-select {
+    min-width: 80px;
+}
+
+.badge {
+    font-size: 0.8em;
+    min-width: 20px;
+}
+
+.table th {
+    white-space: nowrap;
+}
+
+/* Hacer checkboxes más pequeños */
+.form-check-input {
+    transform: scale(0.9);
+}
+</style>
+
+{{#filter_script}}
+<script>
+{{{filter_script}}}
+</script>
+{{/filter_script}}
